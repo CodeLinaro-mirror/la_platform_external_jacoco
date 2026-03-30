@@ -130,6 +130,7 @@ droidstubs {
         "org.jacoco.core/src/org/jacoco/core/data/IExecutionData.java",
         "org.jacoco.agent.rt/src/org/jacoco/agent/rt/RT.java",
         "org.jacoco.agent.rt/src/org/jacoco/agent/rt/IAgent.java",
+        "org.jacoco.agent.rt/src/com/vladium/emma/rt/RT.java",
     ],
 
     // Use the compatibility check properties to supply the previously released API to which
