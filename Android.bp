@@ -86,6 +86,7 @@ java_library {
             exclude_srcs: [
                 "org.jacoco.core/src/org/jacoco/core/runtime/ModifiedSystemClassRuntime.java",
                 "org.jacoco.agent.rt/src/org/jacoco/agent/rt/internal/PreMain.java",
+                "org.jacoco.agent.rt/src/org/jacoco/agent/rt/internal/AgentModule.java",
                 "org.jacoco.agent.rt/src/org/jacoco/agent/rt/internal/CoverageTransformer.java",
                 "org.jacoco.agent.rt/src/org/jacoco/agent/rt/internal/JmxRegistration.java",
             ],
@@ -109,9 +110,9 @@ java_library {
     // TODO(b/69671801): there's no bytecode on the device, so these shouldn't
     // be necessary.
     static_libs: [
-        "asm-9.6",
-        "asm-commons-9.6",
-        "asm-tree-9.6",
+        "ow2-asm",
+        "ow2-asm-commons",
+        "ow2-asm-tree",
     ],
     errorprone: {
         javacflags: [
@@ -127,6 +128,9 @@ droidstubs {
     srcs: [
         "org.jacoco.agent.rt/src/org/jacoco/agent/rt/internal/Offline.java",
         "org.jacoco.core/src/org/jacoco/core/data/IExecutionData.java",
+        "org.jacoco.agent.rt/src/org/jacoco/agent/rt/RT.java",
+        "org.jacoco.agent.rt/src/org/jacoco/agent/rt/IAgent.java",
+        "org.jacoco.agent.rt/src/com/vladium/emma/rt/RT.java",
     ],
 
     // Use the compatibility check properties to supply the previously released API to which
@@ -190,9 +194,9 @@ java_library_host {
     ],
 
     static_libs: [
-        "asm-9.6",
-        "asm-commons-9.6",
-        "asm-tree-9.6",
+        "ow2-asm",
+        "ow2-asm-commons",
+        "ow2-asm-tree",
         "args4j-2.0.28",
     ],
 
